@@ -1,6 +1,10 @@
-# 19 Laboratorio Produce
+# 19 Laboratorio
 
-Sitio web del estudio de producción urbana **19 Laboratorio Produce** (Santiago, Chile), construido con **Astro 5 + Tailwind CSS 4** a partir del mockup editorial `recursos/mockup/19_laboratorio_produce_editorial_lookbook.html`.
+Sitio web de **19 Laboratorio** (El Bosque, Santiago, Chile), estudio de producción musical de **SailRapper**.
+
+> **Proyecto para cliente (propietario / privado).**  
+> Este proyecto fue desarrollado para **19 Laboratorio / SailRapper** y su contenido (código, diseño, imágenes, marcas y materiales) es de su propiedad.  
+> No está autorizado su uso, copia, redistribución o publicación sin permiso expreso del propietario.
 
 ## Comandos
 
@@ -57,6 +61,7 @@ npm run check    # chequeo de tipos TypeScript (tsc --noEmit)
 - **Tipografías**: Anton (display), Inter (texto), JetBrains Mono (metadatos), autoalojadas con Fontsource.
 - **Imágenes**: se importan desde `recursos/imagenes` y Astro las optimiza a WebP con `srcset` responsive.
 
-## Datos por confirmar
+## Propiedad
 
-Los datos de contacto, precios, estadísticas (84 beats / 65 proyectos) y textos provienen del mockup y son provisionales hasta que el estudio entregue la información definitiva. Se editan en `src/data/studio.ts` y `src/data/catalog.ts`.
+Proyecto desarrollado para **19 Laboratorio** (cliente).  
+Todos los derechos sobre la marca, contenido y materiales del proyecto pertenecen a su propietario.
