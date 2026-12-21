@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import { footerServices, footerStudio, site, whatsappUrl } from '../data/studio';
 
 const year = new Date().getFullYear();
@@ -15,7 +16,7 @@ const year = new Date().getFullYear();
     <div class="grid grid-cols-1 gap-10 border-b border-white/10 pb-14 sm:grid-cols-2 lg:grid-cols-4">
       <div>
         <div class="mb-4 flex items-center gap-3">
-          <img src={site.logo.src} width={site.logo.width} height={site.logo.height} alt={site.name} class="h-10 w-auto" />
+          <Image src={site.logo} widths={[120, 240]} sizes="120px" format="webp" alt="19 Laboratorio Produce - Estudio de producción musical en Santiago" class="h-10 w-auto" loading="lazy" />
           <div class="playing flex h-4 items-center gap-[2px]" aria-hidden="true">
             <span class="eq-bar h-2 w-[2px] rounded-full bg-white"></span>
             <span class="eq-bar h-4 w-[2px] rounded-full bg-lab-red"></span>

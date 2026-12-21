@@ -1,11 +1,11 @@
-import logo from '../../recursos/logo/logo-19-laboratorio.png';
+﻿import logo from '../../recursos/logo/logo-19-laboratorio.png';
 
 export const site = {
   name: '19 Laboratorio Produce',
   shortName: '19 LAB',
-  tagline: 'Estudio de Producción Urbana',
+  tagline: 'Estudio de Producción Musical Urbana en Santiago',
   description:
-    'Estudio de producción musical en Santiago de Chile enfocado en rap, boom bap, trap y sonido urbano. Grabación vocal, mezcla, mastering, producción integral y licencias de beats.',
+    '19 Laboratorio Produce es un estudio de producción musical en El Bosque, Santiago de Chile. Grabación vocal, producción de beats, mezcla y mastering profesional para rap, boom bap, trap y sonido urbano. Fundado por SailRapper (Una Sola Creencia / USC).',
   url: 'https://19labproduce.cl',
   email: 'unasolacreenciausc@gmail.com',
   phoneDisplay: '+56 9 9856 7063',
@@ -15,6 +15,30 @@ export const site = {
   location: 'El Bosque, Santiago, Chile',
   established: '2019',
   logo,
+  sameAs: [
+    'https://www.youtube.com/@unasolacreenciausc264',
+    'https://www.facebook.com/SailRapper19',
+  ],
+  keywords: [
+    '19 Laboratorio',
+    '19 Laboratorio Produce',
+    'estudio de grabación en Santiago',
+    'estudio de música El Bosque',
+    'producción musical',
+    'producción musical urbana',
+    'mezcla y mastering',
+    'mezcla profesional',
+    'mastering profesional',
+    'grabación de rap',
+    'beats boom bap',
+    'beats trap',
+    'estudio de rap Chile',
+    'SailRapper',
+    'Una Sola Creencia',
+    'USC',
+    'Pacto Esencia',
+    'grabación vocal Santiago',
+  ],
 };
 
 export const whatsappUrl = `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(

@@ -1,4 +1,4 @@
----
+﻿---
 import '@fontsource/anton/400.css';
 import '@fontsource-variable/inter/index.css';
 import '@fontsource-variable/jetbrains-mono/index.css';
@@ -12,17 +12,106 @@ interface Props {
   title?: string;
   description?: string;
   image?: string;
+  noindex?: boolean;
 }
 
 const {
   title = `${site.name} | ${site.tagline}`,
   description = site.description,
   image = '/og-image.jpg',
+  noindex = false,
 } = Astro.props;
 
 const baseUrl = Astro.site ?? new URL(site.url);
 const canonical = new URL(Astro.url.pathname, baseUrl).href;
 const ogImage = new URL(image, baseUrl).href;
+const logoUrl = new URL('/android-chrome-512x512.png', baseUrl).href;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': ['LocalBusiness', 'MusicGroup'],
+      '@id': `${site.url}/#business`,
+      name: site.name,
+      alternateName: ['19 Laboratorio', '19 Lab', '19LabProduce', 'SailRapper 19 Laboratorio'],
+      description: site.description,
+      url: site.url,
+      telephone: site.phoneDisplay,
+      email: site.email,
+      image: ogImage,
+      logo: {
+        '@type': 'ImageObject',
+        url: logoUrl,
+        width: 512,
+        height: 512,
+      },
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'El Bosque',
+        addressRegion: 'Región Metropolitana',
+        addressCountry: 'CL',
+      },
+      areaServed: [
+        { '@type': 'City', name: 'Santiago' },
+        { '@type': 'Country', name: 'Chile' },
+      ],
+      geo: {
+        '@type': 'GeoCoordinates',
+        latitude: -33.5623,
+        longitude: -70.6726,
+      },
+      priceRange: '$$',
+      foundingDate: site.established,
+      founder: {
+        '@type': 'Person',
+        name: 'SailRapper',
+        alternateName: 'Una Sola Creencia USC',
+      },
+      sameAs: site.sameAs,
+      knowsAbout: [
+        'Producción musical',
+        'Grabación vocal',
+        'Mezcla',
+        'Mastering',
+        'Rap',
+        'Boom bap',
+        'Trap',
+        'Música urbana',
+        'Beats',
+      ],
+      makesOffer: [
+        { '@type': 'Offer', name: 'Grabación vocal' },
+        { '@type': 'Offer', name: 'Mezcla y mastering' },
+        { '@type': 'Offer', name: 'Producción musical integral' },
+        { '@type': 'Offer', name: 'Licencias de beats' },
+      ],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${site.url}/#website`,
+      url: site.url,
+      name: site.name,
+      description: site.description,
+      inLanguage: 'es-CL',
+      publisher: { '@id': `${site.url}/#business` },
+    },
+    {
+      '@type': 'WebPage',
+      '@id': `${canonical}#webpage`,
+      url: canonical,
+      name: title,
+      description: description,
+      inLanguage: 'es-CL',
+      isPartOf: { '@id': `${site.url}/#website` },
+      about: { '@id': `${site.url}/#business` },
+      primaryImageOfPage: {
+        '@type': 'ImageObject',
+        url: ogImage,
+      },
+    },
+  ],
+};
 ---
 
 <!doctype html>
@@ -32,9 +121,23 @@ const ogImage = new URL(image, baseUrl).href;
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="keywords" content={site.keywords.join(', ')} />
+    <meta name="author" content="19 Laboratorio Produce / SailRapper" />
+    <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'} />
+    <meta name="googlebot" content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'} />
+    <meta name="geo.region" content="CL-RM" />
+    <meta name="geo.placename" content="El Bosque, Santiago" />
+    <meta name="geo.position" content="-33.5623;-70.6726" />
+    <meta name="ICBM" content="-33.5623, -70.6726" />
+    <meta name="format-detection" content="telephone=no" />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#0a0a0a" />
+    <meta name="msapplication-TileColor" content="#0a0a0a" />
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_CL" />
@@ -43,11 +146,18 @@ const ogImage = new URL(image, baseUrl).href;
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="19 Laboratorio Produce - Estudio de producción musical urbana en Santiago, Chile" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content="19 Laboratorio Produce - Estudio de producción musical urbana en Santiago, Chile" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
   </head>
   <body class="font-sans antialiased selection:bg-lab-red selection:text-white">
     <a
