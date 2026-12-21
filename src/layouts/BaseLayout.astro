@@ -63,26 +63,27 @@ const ogImage = new URL(image, baseUrl).href;
     <button
       id="a11y-toggle"
       type="button"
-      class="fixed bottom-4 right-4 z-[60] border border-white/20 bg-ink/90 px-3 py-2 font-mono text-[10px] uppercase tracking-wider text-white shadow-lg backdrop-blur transition-colors hover:bg-lab-red"
+      class="fixed bottom-4 left-4 z-[60] flex items-center gap-2 rounded-md border-2 border-lab-red bg-white px-4 py-3 font-mono text-sm font-bold uppercase tracking-wider text-ink shadow-2xl transition-transform hover:scale-105 focus:scale-105"
       aria-expanded="false"
       aria-controls="a11y-panel"
-      aria-label="Opciones de accesibilidad"
+      aria-label="Opciones de accesibilidad. Ajustar tamaño de texto y contraste."
       title="Accesibilidad"
     >
-      A+ / Acceso
+      <span class="text-base leading-none" aria-hidden="true">A+</span>
+      <span>Accesibilidad</span>
     </button>
     <div
       id="a11y-panel"
-      class="fixed bottom-16 right-4 z-[60] hidden w-56 border border-white/15 bg-ink/95 p-4 text-white shadow-2xl backdrop-blur"
+      class="fixed bottom-24 left-4 z-[60] hidden w-64 border-2 border-lab-red bg-ink/95 p-4 text-white shadow-2xl backdrop-blur"
       role="dialog"
       aria-label="Opciones de accesibilidad"
     >
-      <p class="mb-3 font-mono text-[10px] uppercase tracking-[0.2em] text-neutral-400">Accesibilidad</p>
+      <p class="mb-3 font-mono text-[11px] uppercase tracking-[0.2em] text-neutral-300">Accesibilidad</p>
       <div class="flex flex-col gap-2">
-        <button type="button" data-a11y-action="font-up" class="border border-white/15 px-3 py-2 text-left font-mono text-[11px] uppercase tracking-wider hover:border-lab-red hover:text-lab-red">Aumentar texto</button>
-        <button type="button" data-a11y-action="font-down" class="border border-white/15 px-3 py-2 text-left font-mono text-[11px] uppercase tracking-wider hover:border-lab-red hover:text-lab-red">Disminuir texto</button>
-        <button type="button" data-a11y-action="contrast" class="border border-white/15 px-3 py-2 text-left font-mono text-[11px] uppercase tracking-wider hover:border-lab-red hover:text-lab-red">Alto contraste</button>
-        <button type="button" data-a11y-action="reset" class="border border-white/15 px-3 py-2 text-left font-mono text-[11px] uppercase tracking-wider hover:border-lab-red hover:text-lab-red">Restablecer</button>
+        <button type="button" data-a11y-action="font-up" class="border border-white/20 px-3 py-3 text-left font-mono text-[12px] uppercase tracking-wider hover:border-lab-red hover:text-lab-red focus:border-lab-red">Aumentar texto</button>
+        <button type="button" data-a11y-action="font-down" class="border border-white/20 px-3 py-3 text-left font-mono text-[12px] uppercase tracking-wider hover:border-lab-red hover:text-lab-red focus:border-lab-red">Disminuir texto</button>
+        <button type="button" data-a11y-action="contrast" class="border border-white/20 px-3 py-3 text-left font-mono text-[12px] uppercase tracking-wider hover:border-lab-red hover:text-lab-red focus:border-lab-red">Alto contraste</button>
+        <button type="button" data-a11y-action="reset" class="border border-white/20 px-3 py-3 text-left font-mono text-[12px] uppercase tracking-wider hover:border-lab-red hover:text-lab-red focus:border-lab-red">Restablecer</button>
       </div>
     </div>
 
@@ -100,6 +101,7 @@ const ogImage = new URL(image, baseUrl).href;
         try { stored = JSON.parse(localStorage.getItem('a11y-settings') || 'null'); } catch (e) {}
 
         var state = Object.assign({ fontScale: 100, contrast: false }, stored || {});
+        var announced = false;
 
         function apply() {
           root.style.fontSize = state.fontScale + '%';
@@ -107,21 +109,45 @@ const ogImage = new URL(image, baseUrl).href;
           try { localStorage.setItem('a11y-settings', JSON.stringify(state)); } catch (e) {}
         }
 
+        function speak(text) {
+          try {
+            if (!('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+            var utter = new SpeechSynthesisUtterance(text);
+            utter.lang = 'es-CL';
+            utter.rate = 1;
+            window.speechSynthesis.speak(utter);
+          } catch (e) {}
+        }
+
         apply();
+
+        toggle.addEventListener('focus', function () {
+          if (announced) return;
+          announced = true;
+          speak('Botón de accesibilidad. Presiona Enter para abrir opciones.');
+        });
+
+        toggle.addEventListener('mouseenter', function () {
+          if (announced) return;
+          announced = true;
+          speak('Botón de accesibilidad. Presiona Enter para abrir opciones.');
+        });
 
         toggle.addEventListener('click', function () {
           var isHidden = panel.classList.toggle('hidden');
           toggle.setAttribute('aria-expanded', String(!isHidden));
+          if (!isHidden) speak('Menú de accesibilidad abierto. Puedes aumentar texto, activar alto contraste o restablecer.');
         });
 
         panel.addEventListener('click', function (e) {
           var btn = e.target.closest('[data-a11y-action]');
           if (!btn) return;
           var action = btn.getAttribute('data-a11y-action');
-          if (action === 'font-up') state.fontScale = Math.min(140, state.fontScale + 10);
-          if (action === 'font-down') state.fontScale = Math.max(90, state.fontScale - 10);
-          if (action === 'contrast') state.contrast = !state.contrast;
-          if (action === 'reset') { state.fontScale = 100; state.contrast = false; }
+          if (action === 'font-up') { state.fontScale = Math.min(140, state.fontScale + 10); speak('Texto más grande'); }
+          if (action === 'font-down') { state.fontScale = Math.max(90, state.fontScale - 10); speak('Texto más pequeño'); }
+          if (action === 'contrast') { state.contrast = !state.contrast; speak(state.contrast ? 'Alto contraste activado' : 'Alto contraste desactivado'); }
+          if (action === 'reset') { state.fontScale = 100; state.contrast = false; speak('Accesibilidad restablecida'); }
           apply();
         });
 
