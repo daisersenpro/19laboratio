@@ -1,0 +1,65 @@
+---
+import { filterCategories, sortOptions } from '../data/studio';
+---
+
+<div id="catalogo" class="sticky top-0 z-30 bg-bone/95 backdrop-blur-md hairline-b">
+  <div class="mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-5 py-4 sm:px-8 lg:px-12">
+    <button
+      id="filter-toggle-btn"
+      type="button"
+      class="flex items-center gap-2 font-display text-sm uppercase tracking-wide transition-colors hover:text-lab-red sm:text-base"
+      aria-expanded="false"
+      aria-controls="filter-panel"
+    >
+      <span>Filtrar</span>
+      <span id="filter-plus" class="font-mono text-base transition-transform" aria-hidden="true">+</span>
+    </button>
+
+    <div class="relative">
+      <button
+        id="sort-toggle-btn"
+        type="button"
+        class="flex items-center gap-2 font-display text-sm uppercase tracking-wide transition-colors hover:text-lab-red sm:text-base"
+        aria-expanded="false"
+        aria-controls="sort-menu"
+      >
+        <span class="text-neutral-500">Ordenar:</span>
+        <span id="sort-label">Recientes</span>
+        <span class="font-mono text-base" aria-hidden="true">+</span>
+      </button>
+
+      <div
+        id="sort-menu"
+        class="absolute right-0 mt-2 hidden w-48 bg-ink p-2 font-mono text-[11px] uppercase tracking-wider text-white shadow-2xl"
+        role="menu"
+        aria-labelledby="sort-toggle-btn"
+      >
+        {sortOptions.map((option) => (
+          <button
+            type="button"
+            role="menuitem"
+            data-sort={option.key}
+            class="block w-full px-3 py-2 text-left transition-colors hover:bg-lab-red"
+          >
+            {option.button}
+          </button>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <div id="filter-panel" class="hidden bg-bone-dark/60 hairline-t">
+    <div class="mx-auto flex max-w-[1440px] flex-wrap items-center gap-2 px-5 py-3 sm:px-8 lg:px-12">
+      {filterCategories.map((category) => (
+        <button
+          type="button"
+          data-filter={category.key}
+          aria-pressed={category.key === 'all' ? 'true' : 'false'}
+          class="filter-pill rounded-full px-4 py-1.5 font-mono text-[11px] uppercase tracking-wider transition-colors"
+        >
+          {category.label}
+        </button>
+      ))}
+    </div>
+  </div>
+</div>

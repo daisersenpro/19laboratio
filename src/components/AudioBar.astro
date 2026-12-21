@@ -1,0 +1,58 @@
+---
+---
+
+<div
+  id="audio-bar"
+  class="audio-bar fixed bottom-4 left-1/2 z-50 w-[94%] max-w-2xl border border-white/15 bg-ink text-white shadow-2xl transition-all duration-500"
+  role="region"
+  aria-label="Reproductor de audio"
+  aria-hidden="true"
+  inert
+>
+  <div class="h-[3px] w-full overflow-hidden bg-white/10">
+    <div id="audio-progress" class="h-full w-0 bg-lab-red transition-all duration-300"></div>
+  </div>
+  <div class="flex items-center justify-between gap-4 px-4 py-3">
+    <div class="flex min-w-0 items-center gap-3">
+      <button
+        id="bar-play-btn"
+        type="button"
+        class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-lab-red text-white transition-transform hover:bg-lab-red-deep active:scale-95"
+        aria-label="Pausar"
+      >
+        <svg id="bar-play-icon" class="hidden h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>
+        <svg id="bar-pause-icon" class="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"></path></svg>
+      </button>
+      <div class="min-w-0">
+        <div id="bar-title" class="truncate font-display text-base uppercase leading-tight tracking-wide">Subsuelo 90s</div>
+        <div id="bar-meta" class="truncate font-mono text-[10px] uppercase text-neutral-400">90 BPM · Boom Bap Clásico</div>
+      </div>
+    </div>
+
+    <div id="bar-eq" class="hidden h-5 items-center gap-1 sm:flex" aria-hidden="true">
+      <span class="eq-bar h-2 w-[3px] rounded-full bg-lab-red"></span>
+      <span class="eq-bar h-5 w-[3px] rounded-full bg-white"></span>
+      <span class="eq-bar h-3 w-[3px] rounded-full bg-lab-red"></span>
+      <span class="eq-bar h-4 w-[3px] rounded-full bg-white"></span>
+      <span class="eq-bar h-2 w-[3px] rounded-full bg-lab-red"></span>
+    </div>
+
+    <div class="flex shrink-0 items-center gap-2">
+      <button
+        type="button"
+        data-consult-whatsapp
+        class="bg-white/10 px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider text-white transition-colors hover:bg-lab-red"
+      >
+        Consultar
+      </button>
+      <button
+        type="button"
+        data-close-bar
+        class="px-2 text-lg leading-none text-neutral-400 transition-colors hover:text-white"
+        aria-label="Cerrar reproductor"
+      >
+        ×
+      </button>
+    </div>
+  </div>
+</div>

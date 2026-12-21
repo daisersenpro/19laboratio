@@ -1,0 +1,84 @@
+---
+import { Image } from 'astro:assets';
+
+import { catalogItems } from '../../data/catalog';
+import CatalogMeta from './CatalogMeta.astro';
+
+const { cabinaProductor, beatSubsuelo, beatCodigoRojo } = catalogItems;
+
+const beats = [
+  { item: beatSubsuelo, trackIndex: 1, note: null },
+  { item: beatCodigoRojo, trackIndex: 2, note: 'Soluciones completas de mezcla y master.' },
+];
+---
+
+<section id="beats" class="hairline-b grid grid-cols-1 items-start gap-6 py-12 lg:grid-cols-3 lg:gap-8">
+  <article data-category={cabinaProductor.category} class="catalog-item flex flex-col items-start">
+    <div class="editorial-img-wrap mx-auto aspect-[3/4] w-full max-w-[260px] rounded-full bg-ink shadow-md lg:mx-0">
+      <Image
+        src={cabinaProductor.image}
+        alt={cabinaProductor.imageAlt}
+        widths={[400, 600, 800]}
+        sizes="260px"
+        format="webp"
+        quality={80}
+        class="h-full w-full object-cover"
+      />
+    </div>
+    <p class="mx-auto mt-5 max-w-[250px] text-center text-xs leading-relaxed text-neutral-600 lg:mx-0 lg:text-left">
+      Sonido crudo, bajos con pegada y dirección vocal personalizada para rap, boom bap, trap y drill en Santiago.
+    </p>
+  </article>
+
+  <div class="flex flex-col gap-6 lg:col-span-2">
+    <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+      <h2 class="max-w-lg font-display text-2xl uppercase leading-[0.98] sm:text-3xl">
+        Beats destacados
+      </h2>
+      <button
+        type="button"
+        data-open-track="1"
+        class="whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.2em] text-neutral-600 transition-colors hover:text-lab-red"
+      >
+        Ver todos ↗
+      </button>
+    </div>
+
+    <div id="beats-grid" class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+      {beats.map(({ item, trackIndex, note }) => (
+        <article
+          data-category={item.category}
+          data-beat-card
+          data-published={item.publishedAt}
+          data-popularity={item.popularity}
+          data-price={item.priceValue}
+          class="catalog-item group"
+        >
+          <div class="editorial-img-wrap relative aspect-square w-full rounded-sm bg-ink">
+            <Image
+              src={item.image}
+              alt={item.imageAlt}
+              widths={[480, 720, 960]}
+              sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"
+              format="webp"
+              quality={80}
+              class="h-full w-full object-cover"
+            />
+            <button
+              type="button"
+              data-open-track={trackIndex}
+              aria-label={`Reproducir ${item.label.split('·')[0]?.trim()}`}
+              class="absolute inset-0 flex items-center justify-center bg-black/35 opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100"
+            >
+              <span class="flex h-14 w-14 items-center justify-center rounded-full bg-lab-red text-white shadow-2xl transition-transform hover:scale-110">
+                <svg class="ml-0.5 h-6 w-6 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>
+              </span>
+            </button>
+          </div>
+          <CatalogMeta label={item.label} price={item.priceLabel} />
+          {note && <p class="mt-4 font-display text-lg uppercase leading-tight text-ink">{note}</p>}
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

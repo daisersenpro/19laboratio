@@ -1,0 +1,80 @@
+---
+import { Image } from 'astro:assets';
+
+import micSailImg from '../../../recursos/imagenes/mic sail.jpeg';
+import steiberEpicaImg from '../../../recursos/imagenes/Steiber epica.jpeg';
+import { whatsappUrl } from '../../data/studio';
+---
+
+<section id="catalogo" class="hairline-b grid grid-cols-1 gap-6 py-10 lg:grid-cols-3 lg:gap-8 lg:py-12">
+  <article class="catalog-item group flex flex-col justify-between lg:col-span-2">
+    <div class="editorial-img-wrap relative aspect-[16/10] w-full overflow-hidden rounded-sm bg-ink shadow-[0_20px_60px_rgba(0,0,0,0.45)] transition-all duration-500 group-hover:shadow-[0_25px_80px_rgba(201,34,34,0.25)]">
+      <Image
+        src={micSailImg}
+        alt="Micrófono en sesión de 19 Laboratorio"
+        widths={[800, 1200, 1600]}
+        sizes="(min-width: 1024px) 62vw, 100vw"
+        format="webp"
+        quality={84}
+        class="h-full w-full object-cover saturate-[0.7] contrast-[1.15] brightness-[0.9] transition-all duration-700 ease-out group-hover:scale-[1.06] group-hover:saturate-100 group-hover:contrast-[1.05] group-hover:brightness-100"
+      />
+      <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-black/20"></div>
+      <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-lab-red/25 via-transparent to-transparent mix-blend-screen"></div>
+      <div class="pointer-events-none absolute inset-0 opacity-40 mix-blend-overlay" style="background-image: radial-gradient(circle at 20% 20%, rgba(255,255,255,0.25), transparent 35%), radial-gradient(circle at 80% 70%, rgba(201,34,34,0.35), transparent 40%);"></div>
+      <div class="pointer-events-none absolute -inset-x-20 -top-1/2 h-full rotate-12 bg-gradient-to-r from-transparent via-white/20 to-transparent opacity-0 blur-sm transition-all duration-700 group-hover:translate-y-[180%] group-hover:opacity-100"></div>
+      <div class="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/10"></div>
+      <div class="absolute left-4 top-4 flex items-center gap-2 bg-black/45 px-3 py-1.5 backdrop-blur-sm">
+        <span class="h-2 w-2 rounded-full bg-lab-red shadow-[0_0_10px_rgba(201,34,34,0.9)]"></span>
+        <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-white/90">En sesión</span>
+      </div>
+    </div>
+    <div class="flex items-center justify-between gap-4 pt-2.5 font-mono text-[11px] uppercase tracking-wider text-neutral-700">
+      <span>Grabación y producción en estudio</span>
+      <span class="whitespace-nowrap text-neutral-500">19 Laboratorio</span>
+    </div>
+  </article>
+
+  <div class="flex flex-col justify-between gap-6">
+    <div>
+      <p class="mb-2 font-mono text-[10px] uppercase tracking-[0.2em] text-neutral-500">Servicios</p>
+      <h2 class="font-display text-2xl uppercase leading-[0.98] tracking-tight sm:text-3xl">
+        Trabajo real, sonido real
+      </h2>
+      <p class="mt-4 text-sm leading-relaxed text-neutral-600">
+        Producción musical, grabación, mezcla, mastering, composición y video. Un espacio para desarrollar proyectos con identidad.
+      </p>
+    </div>
+
+    <a
+      href={whatsappUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="group flex flex-col justify-between rounded-md bg-carbon p-5 text-white transition-colors hover:bg-ink"
+    >
+      <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-neutral-400">Agenda por WhatsApp</span>
+      <div class="mt-3 flex items-end justify-between">
+        <span class="font-display text-3xl leading-none text-lab-red sm:text-4xl">Hablemos</span>
+        <span class="font-mono text-lg text-white/70 transition-all group-hover:translate-x-1 group-hover:text-lab-red" aria-hidden="true">↗</span>
+      </div>
+    </a>
+
+    <article class="catalog-item group">
+      <div class="editorial-img-wrap relative aspect-[4/3] w-full overflow-hidden rounded-sm bg-ink">
+        <Image
+          src={steiberEpicaImg}
+          alt="Steinberg épica - equipamiento de 19 Laboratorio"
+          widths={[480, 720, 960]}
+          sizes="(min-width: 1024px) 30vw, 100vw"
+          format="webp"
+          quality={82}
+          class="h-full w-full object-cover saturate-[0.8] contrast-[1.1] brightness-[0.92] transition-all duration-700 group-hover:scale-[1.05] group-hover:saturate-100 group-hover:brightness-100"
+        />
+        <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent"></div>
+        <div class="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/10"></div>
+      </div>
+      <div class="flex items-center justify-between gap-4 pt-2.5 font-mono text-[11px] uppercase tracking-wider text-neutral-700">
+        <span>Equipamiento y sonido de calidad</span>
+      </div>
+    </article>
+  </div>
+</section>

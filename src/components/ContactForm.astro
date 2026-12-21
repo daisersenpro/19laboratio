@@ -1,0 +1,107 @@
+---
+import { site } from '../data/studio';
+---
+
+<section id="contacto" class="bg-ink py-16 text-white sm:py-20">
+  <div class="mx-auto grid max-w-[1440px] grid-cols-1 gap-10 px-5 sm:px-8 lg:grid-cols-2 lg:gap-16 lg:px-12">
+    <div>
+      <p class="mb-3 font-mono text-[10px] uppercase tracking-[0.25em] text-lab-red">Contacto</p>
+      <h2 class="font-display text-4xl uppercase leading-[0.95] sm:text-5xl">
+        <span class="block text-white">Hablemos</span>
+        <span class="block text-lab-red">de tu proyecto</span>
+      </h2>
+      <p class="mt-6 max-w-md text-sm leading-relaxed text-neutral-400">
+        Cuéntanos qué necesitas: grabación, mezcla, mastering o un beat a medida. Te respondemos directo por WhatsApp.
+      </p>
+      <div class="mt-8 space-y-3 font-mono text-xs uppercase tracking-[0.15em] text-neutral-300">
+        <p>
+          <span class="text-neutral-500">WhatsApp</span><br />
+          <a href={`https://wa.me/${site.whatsappNumber}`} target="_blank" rel="noopener noreferrer" class="mt-1 inline-block text-white transition-colors hover:text-lab-red">
+            {site.phoneDisplay}
+          </a>
+        </p>
+        <p>
+          <span class="text-neutral-500">Ubicación</span><br />
+          <span class="mt-1 inline-block text-white">{site.location}</span>
+        </p>
+      </div>
+    </div>
+
+    <form id="whatsapp-form" class="flex flex-col gap-5" data-whatsapp={site.whatsappNumber}>
+      <div>
+        <label for="nombre" class="mb-2 block font-mono text-[10px] uppercase tracking-[0.2em] text-neutral-400">
+          Nombre
+        </label>
+        <input
+          id="nombre"
+          name="nombre"
+          type="text"
+          required
+          placeholder="Tu nombre"
+          class="w-full border border-white/15 bg-transparent px-4 py-3 text-sm text-white placeholder:text-neutral-600 focus:border-lab-red focus:outline-none transition-colors"
+        />
+      </div>
+
+      <div>
+        <label for="servicio" class="mb-2 block font-mono text-[10px] uppercase tracking-[0.2em] text-neutral-400">
+          Servicio
+        </label>
+        <select
+          id="servicio"
+          name="servicio"
+          class="w-full border border-white/15 bg-ink px-4 py-3 text-sm text-white focus:border-lab-red focus:outline-none transition-colors"
+        >
+          <option value="Grabación vocal">Grabación vocal</option>
+          <option value="Mezcla y mastering">Mezcla y mastering</option>
+          <option value="Producción integral">Producción integral</option>
+          <option value="Licencia de beat">Licencia de beat</option>
+          <option value="Otro">Otro</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="mensaje" class="mb-2 block font-mono text-[10px] uppercase tracking-[0.2em] text-neutral-400">
+          Mensaje
+        </label>
+        <textarea
+          id="mensaje"
+          name="mensaje"
+          rows="4"
+          required
+          placeholder="Cuéntanos sobre tu proyecto..."
+          class="w-full resize-none border border-white/15 bg-transparent px-4 py-3 text-sm text-white placeholder:text-neutral-600 focus:border-lab-red focus:outline-none transition-colors"
+        ></textarea>
+      </div>
+
+      <button
+        type="submit"
+        class="mt-2 inline-flex items-center justify-center gap-3 bg-lab-red px-8 py-3 font-display text-sm uppercase tracking-wider text-white transition-colors hover:bg-white hover:text-ink"
+      >
+        <span>Enviar por WhatsApp</span>
+        <span aria-hidden="true">↗</span>
+      </button>
+
+      <p id="form-hint" class="font-mono text-[10px] uppercase tracking-[0.15em] text-neutral-500">
+        Se abrirá WhatsApp con tu mensaje listo para enviar.
+      </p>
+    </form>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    const form = document.getElementById('whatsapp-form');
+    if (!form) return;
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const nombre = document.getElementById('nombre').value.trim();
+      const servicio = document.getElementById('servicio').value;
+      const mensaje = document.getElementById('mensaje').value.trim();
+      const whatsappNumber = form.dataset.whatsapp || '';
+
+      const text = 'Hola, soy ' + nombre + '. Me interesa: ' + servicio + '. ' + mensaje;
+      const url = 'https://wa.me/' + whatsappNumber + '?text=' + encodeURIComponent(text);
+      window.open(url, '_blank', 'noopener,noreferrer');
+    });
+  })();
+</script>

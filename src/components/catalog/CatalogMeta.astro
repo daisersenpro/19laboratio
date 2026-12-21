@@ -1,0 +1,19 @@
+---
+interface Props {
+  label: string;
+  price: string;
+  centered?: boolean;
+}
+
+const { label, price, centered = false } = Astro.props;
+---
+
+<div
+  class:list={[
+    'flex items-center gap-4 pt-2.5 font-mono text-[11px] uppercase tracking-wider text-neutral-700',
+    centered ? 'justify-center text-center' : 'justify-between',
+  ]}
+>
+  <span>{label}</span>
+  {!centered && <span class="whitespace-nowrap font-semibold text-ink">{price}</span>}
+</div>

@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Página no encontrada | 19 Laboratorio Produce">
+  <main class="flex min-h-screen flex-col items-center justify-center bg-bone px-5 text-center">
+    <p class="mb-3 font-mono text-[11px] uppercase tracking-[0.2em] text-neutral-500">Error 404</p>
+    <h1 class="font-display text-6xl uppercase leading-[0.9] tracking-tight sm:text-8xl">
+      Fuera de <span class="text-lab-red">sintonía</span>
+    </h1>
+    <p class="mt-6 max-w-sm text-sm text-neutral-600">
+      La página que buscas no existe o cambió de frecuencia.
+    </p>
+    <a
+      href="/"
+      class="mt-8 inline-block bg-lab-red px-6 py-3 font-display text-sm uppercase tracking-widest text-white transition-colors hover:bg-ink"
+    >
+      Volver al inicio
+    </a>
+  </main>
+</BaseLayout>

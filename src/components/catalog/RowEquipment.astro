@@ -1,0 +1,41 @@
+---
+import { Image } from 'astro:assets';
+
+import { catalogItems } from '../../data/catalog';
+import CatalogMeta from './CatalogMeta.astro';
+
+const { produccionIntegral } = catalogItems;
+---
+
+<section class="hairline-b grid grid-cols-1 items-start gap-6 py-12 lg:grid-cols-3 lg:gap-8">
+  <div class="flex flex-col justify-between gap-6">
+    <h2 class="font-display text-2xl uppercase leading-[0.98] tracking-tight sm:text-3xl">
+      Equipamiento de alta gama para tu próximo hit
+    </h2>
+    <p class="max-w-xs text-sm leading-relaxed text-neutral-600">
+      Mezcla híbrida analógica y digital, conversión HD y monitoreo de precisión para que tu single compita en las listas globales.
+    </p>
+    <a
+      href="#reserva"
+      class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-ink transition-colors hover:text-lab-red"
+    >
+      <span>Agendar mezcla</span>
+      <span aria-hidden="true">→</span>
+    </a>
+  </div>
+
+  <article data-category={produccionIntegral.category} class="catalog-item group lg:col-span-2">
+    <div class="editorial-img-wrap aspect-[4/3] w-full rounded-sm bg-carbon sm:aspect-[16/11]">
+      <Image
+        src={produccionIntegral.image}
+        alt={produccionIntegral.imageAlt}
+        widths={[800, 1200, 1600]}
+        sizes="(min-width: 1024px) 62vw, 100vw"
+        format="webp"
+        quality={80}
+        class="h-full w-full object-cover"
+      />
+    </div>
+    <CatalogMeta label={produccionIntegral.label} price={produccionIntegral.priceLabel} />
+  </article>
+</section>

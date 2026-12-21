@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>19 LABORATORIO PRODUCE | Estudio de Producción Urbana</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Anton (Condensed Display), Inter (Body), JetBrains Mono (Metadata) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bone: '#ECEAE4',
+                        boneDark: '#DFDCD3',
+                        ink: '#0A0A0A',
+                        inkSoft: '#161616',
+                        labRed: '#E61919',
+                        labRedBright: '#FF0000',
+                    },
+                    fontFamily: {
+                        display: ['Anton', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #ECEAE4;
+            color: #0A0A0A;
+            overflow-x: hidden;
+        }
+
+        /* Editorial subtle image zoom on hover */
+        .editorial-img-wrap {
+            overflow: hidden;
+        }
+        .editorial-img-wrap img {
+            transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .editorial-img-wrap:hover img {
+            transform: scale(1.045);
+        }
+
+        /* Animated Soundwave Bars */
+        @keyframes barBounce {
+            0%, 100% { transform: scaleY(0.3); }
+            50% { transform: scaleY(1); }
+        }
+        .eq-bar {
+            transform-origin: center;
+        }
+        .playing .eq-bar {
+            animation: barBounce 0.75s ease-in-out infinite;
+        }
+        .playing .eq-bar:nth-child(2n) { animation-duration: 0.55s; }
+        .playing .eq-bar:nth-child(3n) { animation-duration: 0.9s; }
+        .playing .eq-bar:nth-child(4n) { animation-duration: 0.65s; }
+
+        /* Hairline Borders */
+        .hairline-b { border-bottom: 1px solid rgba(10, 10, 10, 0.14); }
+        .hairline-t { border-top: 1px solid rgba(10, 10, 10, 0.14); }
+        .hairline-r { border-right: 1px solid rgba(10, 10, 10, 0.14); }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 7px; }
+        ::-webkit-scrollbar-track { background: #ECEAE4; }
+        ::-webkit-scrollbar-thumb { background: #0A0A0A; }
+        ::-webkit-scrollbar-thumb:hover { background: #E61919; }
+
+        /* Watermark giant edge-to-edge */
+        .giant-watermark {
+            font-size: clamp(5.5rem, 22vw, 24rem);
+            line-height: 0.78;
+            letter-spacing: -0.02em;
+            user-select: none;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-labRed selection:text-white">
+
+    <!-- ========================================== -->
+    <!-- 1. FULL-BLEED HERO & INTEGRATED TOP NAV    -->
+    <!-- ========================================== -->
+    <header class="relative w-full h-[92vh] min-h-[620px] max-h-[980px] bg-ink text-white overflow-hidden">
+        <!-- Full-Bleed Moody Studio Background Image -->
+        <img 
+            src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=2000&q=85" 
+            alt="19 Laboratorio Produce - Estudio de grabación"
+            onerror="this.src='https://placehold.co/1920x1080/0a0a0a/ffffff?text=19+LABORATORIO+PRODUCE'"
+            class="absolute inset-0 w-full h-full object-cover object-center opacity-70 scale-105"
+        />
+        <!-- Dramatic Dark + Red Lighting Vignette Overlay -->
+        <div class="absolute inset-0 bg-gradient-to-b from-black/80 via-black/35 to-black/90"></div>
+        <div class="absolute inset-0 bg-gradient-to-tr from-labRed/30 via-transparent to-transparent mix-blend-screen"></div>
+
+        <!-- Integrated Top Navigation Bar -->
+        <nav class="relative z-20 w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pt-6 flex items-center justify-between">
+            <!-- Left Links -->
+            <div class="hidden md:flex items-center gap-7 font-mono text-[11px] tracking-[0.18em] uppercase text-white/85">
+                <a href="#catalogo" class="hover:text-labRed transition-colors">Servicios</a>
+                <a href="#beats" class="hover:text-labRed transition-colors">Beats</a>
+                <a href="#historia" class="hover:text-labRed transition-colors">Estudio</a>
+            </div>
+
+            <!-- Center Custom SVG Logo (19 LABORATORIO PRODUCE) -->
+            <a href="#" class="mx-auto md:mx-0 flex items-center group" aria-label="19 Laboratorio Produce">
+                <svg viewBox="0 0 260 66" class="h-10 sm:h-12 w-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Red L vertical/horizontal bracket -->
+                    <path d="M8 14H20V48H52V58H8V14Z" fill="#E61919"/>
+                    <!-- White 19 -->
+                    <text x="26" y="34" fill="#FFFFFF" font-family="Anton, sans-serif" font-size="30" letter-spacing="0.5">19</text>
+                    <!-- Vertical Waveform Bars -->
+                    <g fill="#FFFFFF">
+                        <rect x="64" y="19" width="4" height="10" rx="2"/>
+                        <rect x="72" y="11" width="4" height="24" rx="2"/>
+                        <rect x="80" y="6" width="4" height="33" rx="2"/>
+                        <rect x="88" y="16" width="4" height="15" rx="2"/>
+                        <rect x="96" y="19" width="4" height="10" rx="2"/>
+                        <rect x="104" y="11" width="4" height="24" rx="2"/>
+                        <rect x="112" y="4" width="4" height="36" rx="2"/>
+                        <rect x="120" y="15" width="4" height="17" rx="2"/>
+                        <rect x="128" y="19" width="4" height="10" rx="2"/>
+                    </g>
+                    <!-- Red Horizontal Divider Line -->
+                    <rect x="26" y="37" width="128" height="3" fill="#E61919"/>
+                    <!-- White ABORATORIO -->
+                    <text x="26" y="51" fill="#FFFFFF" font-family="Anton, sans-serif" font-size="14" letter-spacing="1.6">ABORATORIO</text>
+                    <!-- Thin PRODUCE -->
+                    <text x="56" y="60" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="8.5" font-weight="300" letter-spacing="4.2">PRODUCE</text>
+                </svg>
+            </a>
+
+            <!-- Right Links -->
+            <div class="hidden md:flex items-center gap-7 font-mono text-[11px] tracking-[0.18em] uppercase text-white/85">
+                <a href="#beats" class="hover:text-labRed transition-colors">Artistas</a>
+                <a href="#reserva" class="hover:text-labRed transition-colors">Reservas</a>
+                <button onclick="openAudioBar(0)" class="hover:text-labRed transition-colors flex items-center gap-1.5">
+                    <span>Carrito</span>
+                    <span id="cart-count" class="bg-labRed text-white text-[9px] px-1.5 py-0.5 rounded-full">0</span>
+                </button>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden font-mono text-xs tracking-widest uppercase border border-white/30 px-3 py-1.5" onclick="toggleMobileMenu()">
+                Menú
+            </button>
+        </nav>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden absolute top-20 inset-x-5 z-30 bg-ink/95 border border-white/15 p-6 flex flex-col gap-4 font-mono text-xs tracking-[0.2em] uppercase">
+            <a href="#catalogo" onclick="toggleMobileMenu()" class="hover:text-labRed">Servicios</a>
+            <a href="#beats" onclick="toggleMobileMenu()" class="hover:text-labRed">Beats</a>
+            <a href="#historia" onclick="toggleMobileMenu()" class="hover:text-labRed">Estudio</a>
+            <a href="#reserva" onclick="toggleMobileMenu()" class="hover:text-labRed">Reservas</a>
+        </div>
+
+        <!-- Hero Main Content -->
+        <div class="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 h-[calc(100%-90px)] flex flex-col justify-end pb-12 sm:pb-16">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-8">
+                <!-- Massive Left-Aligned Display Headline -->
+                <h1 class="font-display uppercase text-[clamp(3.6rem,9vw,7.8rem)] leading-[0.88] tracking-tight">
+                    <span class="block text-white">PRODUCCIÓN</span>
+                    <span class="block text-labRed">URBANA &amp;</span>
+                    <span class="block text-labRed">SONIDO</span>
+                </h1>
+
+                <!-- Right-Aligned Subtext + Circular Scroll Button -->
+                <div class="flex flex-col md:items-end gap-6 max-w-xs md:text-right">
+                    <p class="font-display uppercase text-lg sm:text-xl tracking-wide leading-tight text-white/95">
+                        Eleva tu música al siguiente nivel.
+                    </p>
+                    <a href="#catalogo" aria-label="Bajar al catálogo" class="w-12 h-12 rounded-full bg-white text-ink hover:bg-labRed hover:text-white flex items-center justify-center transition-all duration-300 shadow-xl">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========================================== -->
+    <!-- 2. TOP BAR FILTER / SORT (On #ECEAE4)      -->
+    <!-- ========================================== -->
+    <div id="catalogo" class="sticky top-0 z-30 bg-bone/95 backdrop-blur-md hairline-b">
+        <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-4 flex items-center justify-between gap-4">
+            <button id="filter-toggle-btn" onclick="toggleFilters()" class="font-display uppercase text-sm sm:text-base tracking-wide flex items-center gap-2 hover:text-labRed transition-colors">
+                <span>FILTRAR</span>
+                <span id="filter-plus" class="font-mono text-base transition-transform">+</span>
+            </button>
+
+            <div class="relative">
+                <button onclick="toggleSortMenu()" class="font-display uppercase text-sm sm:text-base tracking-wide flex items-center gap-2 hover:text-labRed transition-colors">
+                    <span class="text-neutral-500">ORDENAR:</span>
+                    <span id="sort-label">RECIENTES</span>
+                    <span class="font-mono text-base">+</span>
+                </button>
+                <div id="sort-menu" class="hidden absolute right-0 mt-2 w-48 bg-ink text-white p-2 shadow-2xl font-mono text-[11px] uppercase tracking-wider">
+                    <button onclick="setSort('RECIENTES')" class="w-full text-left px-3 py-2 hover:bg-labRed transition-colors">Recientes</button>
+                    <button onclick="setSort('POPULARES')" class="w-full text-left px-3 py-2 hover:bg-labRed transition-colors">Más Populares</button>
+                    <button onclick="setSort('PRECIO')" class="w-full text-left px-3 py-2 hover:bg-labRed transition-colors">Menor Precio</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Expandable Filter Pills -->
+        <div id="filter-panel" class="hidden hairline-t bg-boneDark/60">
+            <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-3 flex flex-wrap items-center gap-2">
+                <button onclick="applyFilter('all', this)" class="filter-pill active-pill bg-ink text-white font-mono text-[11px] uppercase tracking-wider px-4 py-1.5 rounded-full transition-colors">Todos</button>
+                <button onclick="applyFilter('servicio', this)" class="filter-pill bg-transparent border border-ink/25 hover:border-ink font-mono text-[11px] uppercase tracking-wider px-4 py-1.5 rounded-full transition-colors">Servicios</button>
+                <button onclick="applyFilter('beat', this)" class="filter-pill bg-transparent border border-ink/25 hover:border-ink font-mono text-[11px] uppercase tracking-wider px-4 py-1.5 rounded-full transition-colors">Beats</button>
+                <button onclick="applyFilter('estudio', this)" class="filter-pill bg-transparent border border-ink/25 hover:border-ink font-mono text-[11px] uppercase tracking-wider px-4 py-1.5 rounded-full transition-colors">Equipamiento</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 3. ASYMMETRIC EDITORIAL GRID (4 ROWS)      -->
+    <!-- ========================================== -->
+    <main class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+
+        <!-- ROW 1: 2/3 Left + 1/3 Right -->
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 py-10 lg:py-12 hairline-b">
+            <!-- Left (2 cols): Large Crisp Rectangular Studio Session -->
+            <article data-category="servicio" class="catalog-item lg:col-span-2 flex flex-col justify-between group">
+                <div class="editorial-img-wrap w-full aspect-[16/10] bg-ink rounded-sm relative">
+                    <img 
+                        src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1400&q=85" 
+                        alt="Sesión de grabación vocal"
+                        onerror="this.src='https://placehold.co/1200x750/1a1a1a/eceae4?text=SESION+VOCAL'"
+                        class="w-full h-full object-cover"
+                    />
+                    <button onclick="openAudioBar(0)" class="absolute bottom-4 right-4 bg-ink/90 hover:bg-labRed text-white font-mono text-[11px] uppercase tracking-widest px-4 py-2 flex items-center gap-2 transition-colors">
+                        <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                        Demo Vocal
+                    </button>
+                </div>
+                <div class="flex items-center justify-between pt-3 font-mono text-[11px] uppercase tracking-wider text-neutral-700">
+                    <span>SESIÓN DE GRABACIÓN VOCAL</span>
+                    <span class="font-semibold text-ink">$35.000/HR</span>
+                </div>
+            </article>
+
+            <!-- Right (1 col): Heading + Dark Rounded Counter Card (84) + Small Photo -->
+            <div class="flex flex-col justify-between gap-6">
+                <div>
+                    <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-neutral-500 mb-2">Catálogo Oficial</p>
+                    <h2 class="font-display uppercase text-2xl sm:text-3xl leading-[0.98] tracking-tight">
+                        COLECCIÓN PREMIUM: EL SUEÑO DE TODO ARTISTA
+                    </h2>
+                </div>
+
+                <!-- Dark Counter Card (84) -->
+                <div onclick="document.getElementById('beats').scrollIntoView({behavior:'smooth'})" class="cursor-pointer bg-[#1F1F22] hover:bg-ink text-white rounded-md p-5 flex flex-col justify-between transition-colors group">
+                    <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-neutral-400">Beats Disponibles</span>
+                    <div class="flex items-end justify-between mt-3">
+                        <span class="font-display text-5xl sm:text-6xl text-labRed leading-none">84</span>
+                        <span class="font-mono text-lg text-white/70 group-hover:translate-x-1 group-hover:text-labRed transition-all">↗</span>
+                    </div>
+                </div>
+
+                <!-- Smaller Rectangular Photo -->
+                <article data-category="estudio" class="catalog-item">
+                    <div class="editorial-img-wrap w-full aspect-[4/3] bg-ink rounded-sm">
+                        <img 
+                            src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=800&q=85" 
+                            alt="Micrófono y preamplificador"
+                            onerror="this.src='https://placehold.co/800x600/1a1a1a/eceae4?text=NEUMANN+MPC'"
+                            class="w-full h-full object-cover"
+                        />
+                    </div>
+                    <div class="flex items-center justify-between pt-2.5 font-mono text-[11px] uppercase tracking-wider text-neutral-700">
+                        <span>NEUMANN U87 + MPC</span>
+                        <span class="font-semibold text-ink">INCLUIDO</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ROW 2: 3 Equal Columns (Pill Cutout + Top Span Heading + 2 Beat Squares) -->
+        <section id="beats" class="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 py-12 hairline-b items-start">
+            <!-- Left Col: Pill / Oval Vertical Cutout Image -->
+            <article data-category="estudio" class="catalog-item flex flex-col items-start">
+                <div class="editorial-img-wrap w-full max-w-[260px] mx-auto lg:mx-0 aspect-[3/4] rounded-full bg-ink shadow-md">
+                    <img 
+                        src="https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?auto=format&fit=crop&w=800&q=85" 
+                        alt="Productor en cabina"
+                        onerror="this.src='https://placehold.co/600x800/1a1a1a/eceae4?text=CABINA+19'"
+                        class="w-full h-full object-cover"
+                    />
+                </div>
+                <p class="mt-5 font-sans text-xs leading-relaxed text-neutral-600 max-w-[250px] mx-auto lg:mx-0 text-center lg:text-left">
+                    Sonido crudo, bajos con pegada y dirección vocal personalizada para rap, boom bap, trap y drill en Santiago.
+                </p>
+            </article>
+
+            <!-- Right 2 Cols: Spanning Heading + 2 Square Beat Cards -->
+            <div class="lg:col-span-2 flex flex-col gap-6">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                    <h2 class="font-display uppercase text-2xl sm:text-3xl leading-[0.98] max-w-lg">
+                        LOS BEATS MÁS BUSCADOS DEL MES — HASTA 40% OFF EN LICENCIAS
+                    </h2>
+                    <button onclick="openAudioBar(1)" class="font-mono text-[10px] uppercase tracking-[0.2em] text-neutral-600 hover:text-labRed transition-colors whitespace-nowrap">
+                        VER TODOS ↗
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <!-- Square Beat 1 -->
+                    <article data-category="beat" class="catalog-item group">
+                        <div class="editorial-img-wrap relative w-full aspect-square bg-ink rounded-sm">
+                            <img 
+                                src="https://images.unsplash.com/photo-1487180144351-b8472da7d491?auto=format&fit=crop&w=800&q=85" 
+                                alt="Beat Vinilo Oscuro"
+                                onerror="this.src='https://placehold.co/700x700/1a1a1a/eceae4?text=SUBSUELO+90S'"
+                                class="w-full h-full object-cover"
+                            />
+                            <div class="absolute inset-0 bg-black/35 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                <button onclick="openAudioBar(1)" class="w-14 h-14 rounded-full bg-labRed text-white flex items-center justify-center shadow-2xl hover:scale-110 transition-transform" aria-label="Reproducir Subsuelo 90s">
+                                    <svg class="w-6 h-6 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between pt-2.5 font-mono text-[11px] uppercase tracking-wider text-neutral-700">
+                            <span>SUBSUELO 90S · 90 BPM</span>
+                            <span class="font-semibold text-ink">$29.990</span>
+                        </div>
+                    </article>
+
+                    <!-- Square Beat 2 -->
+                    <article data-category="beat" class="catalog-item group">
+                        <div class="editorial-img-wrap relative w-full aspect-square bg-ink rounded-sm">
+                            <img 
+                                src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=85" 
+                                alt="Beat Sintetizador Rojo"
+                                onerror="this.src='https://placehold.co/700x700/1a1a1a/e61919?text=CODIGO+ROJO'"
+                                class="w-full h-full object-cover"
+                            />
+                            <div class="absolute inset-0 bg-black/35 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                <button onclick="openAudioBar(2)" class="w-14 h-14 rounded-full bg-labRed text-white flex items-center justify-center shadow-2xl hover:scale-110 transition-transform" aria-label="Reproducir Código Rojo">
+                                    <svg class="w-6 h-6 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between pt-2.5 font-mono text-[11px] uppercase tracking-wider text-neutral-700">
+                            <span>CÓDIGO ROJO · 134 BPM</span>
+                            <span class="font-semibold text-ink">$39.990</span>
+                        </div>
+                        <p class="mt-4 font-display uppercase text-lg leading-tight text-ink">
+                            SOLUCIONES COMPLETAS DE MEZCLA Y MASTER.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ROW 3: 1/3 Left Copy + 2/3 Right Large Vertical Focal Image -->
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 py-12 hairline-b items-start">
+            <div class="flex flex-col justify-between gap-6">
+                <h2 class="font-display uppercase text-2xl sm:text-3xl leading-[0.98] tracking-tight">
+                    EQUIPAMIENTO DE ALTA GAMA PARA TU PRÓXIMO HIT
+                </h2>
+                <p class="font-sans text-sm text-neutral-600 leading-relaxed max-w-xs">
+                    Mezcla híbrida analógica y digital, conversión HD y monitoreo de precisión para que tu single compita en las listas globales.
+                </p>
+                <a href="#reserva" class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-ink hover:text-labRed transition-colors">
+                    <span>Agendar Mezcla</span>
+                    <span>→</span>
+                </a>
+            </div>
+
+            <article data-category="servicio" class="catalog-item lg:col-span-2">
+                <div class="editorial-img-wrap w-full aspect-[4/3] sm:aspect-[16/11] bg-[#1F1F22] rounded-sm">
+                    <img 
+                        src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=1400&q=85" 
+                        alt="Artista grabando en estudio"
+                        onerror="this.src='https://placehold.co/1200x850/1f1f22/eceae4?text=PRODUCCION+INTEGRAL'"
+                        class="w-full h-full object-cover"
+                    />
+                </div>
+                <div class="flex items-center justify-between pt-3 font-mono text-[11px] uppercase tracking-wider text-neutral-700">
+                    <span>PRODUCCIÓN INTEGRAL DE SINGLE (BEAT + VOCAL + MASTER)</span>
+                    <span class="font-semibold text-ink">$220.000</span>
+                </div>
+            </article>
+        </section>
+
+        <!-- ROW 4: 3 Equal Columns (Square + Counter 65 + Circle Cutout) -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 py-12 items-center">
+            <!-- Left: Square Moody Image -->
+            <article data-category="estudio" class="catalog-item">
+                <div class="editorial-img-wrap w-full aspect-square bg-ink rounded-sm">
+                    <img 
+                        src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=85" 
+                        alt="Audífonos de monitoreo profesional"
+                        onerror="this.src='https://placehold.co/700x700/1a1a1a/eceae4?text=MASTERING'"
+                        class="w-full h-full object-cover"
+                    />
+                </div>
+                <div class="flex items-center justify-between pt-2.5 font-mono text-[11px] uppercase tracking-wider text-neutral-700">
+                    <span>MASTERING ESTÉREO / STEMS</span>
+                    <span class="font-semibold text-ink">$45.000</span>
+                </div>
+            </article>
+
+            <!-- Center: Heading + Dark Counter Card (65) + Red CTA Button -->
+            <div class="flex flex-col justify-between gap-6 py-4">
+                <h2 class="font-display uppercase text-2xl sm:text-3xl leading-[0.98] text-center md:text-left">
+                    TU ESTUDIO TODO EN UNO
+                </h2>
+
+                <div class="bg-[#1F1F22] text-white rounded-md p-6 flex flex-col justify-between">
+                    <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-neutral-400">Proyectos Lanzados</span>
+                    <div class="flex items-end justify-between mt-3">
+                        <span class="font-display text-5xl sm:text-6xl text-labRed leading-none">65</span>
+                        <span class="font-mono text-lg text-white/70">↗</span>
+                    </div>
+                </div>
+
+                <a href="#beats" class="w-full text-center bg-labRed hover:bg-ink text-white font-display uppercase tracking-widest text-sm py-3.5 rounded-sm transition-colors">
+                    VER CATÁLOGO
+                </a>
+            </div>
+
+            <!-- Right: Circular Cutout Image -->
+            <article data-category="estudio" class="catalog-item flex flex-col items-center">
+                <div class="editorial-img-wrap w-full max-w-[270px] aspect-square rounded-full bg-ink shadow-md">
+                    <img 
+                        src="https://images.unsplash.com/photo-1589903308904-1010c2294adc?auto=format&fit=crop&w=800&q=85" 
+                        alt="Micrófono valvular en cabina"
+                        onerror="this.src='https://placehold.co/700x700/1a1a1a/e61919?text=MICROFONO+19'"
+                        class="w-full h-full object-cover"
+                    />
+                </div>
+                <p class="pt-3 font-mono text-[11px] uppercase tracking-wider text-neutral-700 text-center">
+                    MICRÓFONO VALVULAR · SALA A
+                </p>
+            </article>
+        </section>
+    </main>
+
+    <!-- ========================================== -->
+    <!-- 4. EDITORIAL SPLIT FEATURE BANNER          -->
+    <!-- ========================================== -->
+    <section id="historia" class="relative w-full min-h-[520px] sm:min-h-[600px] bg-ink overflow-hidden flex items-center">
+        <img 
+            src="https://images.unsplash.com/photo-1571330735066-03aaa9429d89?auto=format&fit=crop&w=1800&q=85" 
+            alt="Laboratorio 19 Chile"
+            onerror="this.src='https://placehold.co/1920x900/111111/eceae4?text=LABORATORIO+19'"
+            class="absolute inset-0 w-full h-full object-cover opacity-75"
+        />
+        <div class="absolute inset-0 bg-gradient-to-r from-black/75 via-black/30 to-black/75"></div>
+
+        <div class="relative z-10 max-w-[1440px] mx-auto w-full px-5 sm:px-8 lg:px-12 py-16 flex flex-col lg:flex-row lg:items-end justify-between gap-10">
+            <!-- Floating Off-White Rectangular Card -->
+            <div class="bg-bone text-ink p-8 sm:p-10 max-w-xs sm:max-w-sm shadow-2xl rounded-sm">
+                <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-neutral-500 mb-3">
+                    EST. 2019 — SANTIAGO
+                </p>
+                <h2 class="font-display uppercase text-3xl sm:text-4xl leading-[0.95] mb-4">
+                    LABORATORIO 19, CHILE
+                </h2>
+                <p class="font-sans text-xs sm:text-sm text-neutral-700 leading-relaxed mb-8">
+                    Nacimos en el underground del rap chileno con una sola misión: entregar sonido internacional sin perder la esencia real de la calle.
+                </p>
+                <a href="#reserva" class="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-ink hover:text-labRed transition-colors inline-flex items-center gap-2">
+                    <span>RESERVAR</span>
+                    <span>→</span>
+                </a>
+            </div>
+
+            <!-- Right Bottom White Headline -->
+            <div class="lg:text-right max-w-md">
+                <h3 class="font-display uppercase text-3xl sm:text-5xl text-white leading-[0.95] tracking-tight">
+                    ÚNETE AHORA, EXPERIMENTA EL SONIDO!
+                </h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 5. DARK FOOTER WITH GIANT WATERMARK        -->
+    <!-- ========================================== -->
+    <footer id="reserva" class="bg-ink text-white pt-16 sm:pt-20 overflow-hidden">
+        <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-14 border-b border-white/10">
+                <!-- Col 1: Mini Brand & Waveform -->
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <span class="font-display text-2xl text-labRed">L</span>
+                        <span class="font-display text-2xl text-white">19</span>
+                        <div class="flex items-center gap-[2px] h-4 playing">
+                            <span class="eq-bar w-[2px] h-2 bg-white rounded-full"></span>
+                            <span class="eq-bar w-[2px] h-4 bg-labRed rounded-full"></span>
+                            <span class="eq-bar w-[2px] h-3 bg-white rounded-full"></span>
+                            <span class="eq-bar w-[2px] h-4 bg-white rounded-full"></span>
+                        </div>
+                    </div>
+                    <p class="text-xs text-neutral-400 leading-relaxed max-w-xs">
+                        Estudio de producción musical enfocado en rap, boom bap, trap y sonido urbano. Santiago, Chile.
+                    </p>
+                </div>
+
+                <!-- Col 2: Servicios -->
+                <div>
+                    <h4 class="font-mono text-[10px] uppercase tracking-[0.2em] text-neutral-500 mb-4">Servicios</h4>
+                    <ul class="space-y-2.5 text-xs text-neutral-300">
+                        <li><a href="#catalogo" class="hover:text-labRed transition-colors">Grabación Vocal</a></li>
+                        <li><a href="#catalogo" class="hover:text-labRed transition-colors">Mezcla &amp; Mastering</a></li>
+                        <li><a href="#beats" class="hover:text-labRed transition-colors">Licencias de Beats</a></li>
+                        <li><a href="#catalogo" class="hover:text-labRed transition-colors">Producción Integral</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Estudio -->
+                <div>
+                    <h4 class="font-mono text-[10px] uppercase tracking-[0.2em] text-neutral-500 mb-4">Estudio</h4>
+                    <ul class="space-y-2.5 text-xs text-neutral-300">
+                        <li><a href="#historia" class="hover:text-labRed transition-colors">Nuestra Historia</a></li>
+                        <li><a href="#catalogo" class="hover:text-labRed transition-colors">Equipamiento</a></li>
+                        <li><a href="#beats" class="hover:text-labRed transition-colors">Catálogo 2026</a></li>
+                        <li><a href="#reserva" class="hover:text-labRed transition-colors">Términos de Licencia</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 4: Contacto -->
+                <div>
+                    <h4 class="font-mono text-[10px] uppercase tracking-[0.2em] text-neutral-500 mb-4">Contacto</h4>
+                    <ul class="space-y-2.5 text-xs text-neutral-300 font-mono">
+                        <li>booking@19labproduce.cl</li>
+                        <li>+56 9 8419 1919</li>
+                        <li>Santiago, Chile</li>
+                        <li class="pt-2">
+                            <button onclick="showMessage('Para agendar tu sesión escríbenos por WhatsApp al +56 9 8419 1919 o booking@19labproduce.cl')" class="bg-labRed hover:bg-white hover:text-ink text-white font-display uppercase tracking-wider px-5 py-2 text-xs transition-colors">
+                                AGENDAR SESIÓN
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Giant Edge-to-Edge Watermark -->
+        <div class="w-full overflow-hidden pt-6 text-center">
+            <span class="giant-watermark font-display uppercase text-white/[0.06] block whitespace-nowrap leading-none">
+                19 LAB
+            </span>
+        </div>
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- 6. FLOATING MINIMAL AUDIO PLAYER BAR       -->
+    <!-- ========================================== -->
+    <div id="audio-bar" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[94%] max-w-2xl bg-ink text-white border border-white/15 shadow-2xl transition-all duration-500 translate-y-28 opacity-0">
+        <!-- Red Progress Bar -->
+        <div class="w-full h-[3px] bg-white/10 overflow-hidden">
+            <div id="audio-progress" class="h-full bg-labRed w-0 transition-all duration-300"></div>
+        </div>
+        <div class="px-4 py-3 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3 min-w-0">
+                <button onclick="toggleAudioPlayback()" class="w-10 h-10 rounded-full bg-labRed hover:bg-red-500 text-white flex items-center justify-center shrink-0 transition-transform active:scale-95" aria-label="Play o Pausa">
+                    <svg id="bar-play-icon" class="w-4 h-4 fill-current hidden" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    <svg id="bar-pause-icon" class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                </button>
+                <div class="min-w-0">
+                    <div id="bar-title" class="font-display uppercase text-base tracking-wide leading-tight truncate">Subsuelo 90s</div>
+                    <div id="bar-meta" class="font-mono text-[10px] text-neutral-400 uppercase truncate">90 BPM · Boom Bap</div>
+                </div>
+            </div>
+
+            <!-- Animated Waveform -->
+            <div id="bar-eq" class="hidden sm:flex items-center gap-1 h-5 playing">
+                <span class="eq-bar w-[3px] h-2 bg-labRed rounded-full"></span>
+                <span class="eq-bar w-[3px] h-5 bg-white rounded-full"></span>
+                <span class="eq-bar w-[3px] h-3 bg-labRed rounded-full"></span>
+                <span class="eq-bar w-[3px] h-4 bg-white rounded-full"></span>
+                <span class="eq-bar w-[3px] h-2 bg-labRed rounded-full"></span>
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0">
+                <button onclick="addToCart()" class="bg-white/10 hover:bg-labRed text-white font-mono text-[10px] uppercase tracking-wider px-3 py-1.5 transition-colors">
+                    + Carrito
+                </button>
+                <button onclick="closeAudioBar()" class="text-neutral-400 hover:text-white px-2 text-lg leading-none" aria-label="Cerrar reproductor">×</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Toast Message Box (No alert()) -->
+    <div id="toast" class="fixed top-20 right-5 z-50 bg-ink text-white border-l-4 border-labRed px-5 py-3 shadow-2xl font-mono text-xs max-w-xs hidden"></div>
+
+    <script>
+        // --- Tracks Data ---
+        const tracks = [
+            { title: 'Demo Sesión Vocal', meta: 'Cabina A · Neumann U87', price: 35000, bpm: 92 },
+            { title: 'Subsuelo 90s', meta: '90 BPM · Boom Bap Clásico', price: 29990, bpm: 90 },
+            { title: 'Código Rojo', meta: '134 BPM · Dark Trap / Drill', price: 39990, bpm: 134 }
+        ];
+
+        let activeTrack = null;
+        let isPlaying = false;
+        let progressInterval = null;
+        let progressVal = 0;
+        let cartItems = 0;
+
+        // Simulated Urban Kick/Hi-Hat Groove using Web Audio API (safe fallback)
+        let audioCtx = null;
+        let beatTimer = null;
+
+        function playBeatTick(bpm) {
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const intervalMs = (60 / bpm) * 1000;
+                let step = 0;
+                clearInterval(beatTimer);
+                beatTimer = setInterval(() => {
+                    if (!isPlaying) return;
+                    const now = audioCtx.currentTime;
+                    // Punchy kick on 0 and 2
+                    if (step % 2 === 0) {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.frequency.setValueAtTime(125, now);
+                        osc.frequency.exponentialRampToValueAtTime(38, now + 0.12);
+                        gain.gain.setValueAtTime(0.18, now);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now);
+                        osc.stop(now + 0.19);
+                    }
+                    step++;
+                }, intervalMs);
+            } catch (e) {
+                // Silent fallback if browser blocks autoplay
+            }
+        }
+
+        function openAudioBar(index) {
+            activeTrack = tracks[index];
+            isPlaying = true;
+            progressVal = 0;
+
+            const bar = document.getElementById('audio-bar');
+            bar.classList.remove('translate-y-28', 'opacity-0');
+            bar.classList.add('translate-y-0', 'opacity-100');
+
+            document.getElementById('bar-title').textContent = activeTrack.title;
+            document.getElementById('bar-meta').textContent = activeTrack.meta;
+            updateBarUI();
+            startProgress();
+            playBeatTick(activeTrack.bpm);
+        }
+
+        function toggleAudioPlayback() {
+            isPlaying = !isPlaying;
+            updateBarUI();
+            if (isPlaying && activeTrack) {
+                startProgress();
+                playBeatTick(activeTrack.bpm);
+            } else {
+                clearInterval(progressInterval);
+                clearInterval(beatTimer);
+            }
+        }
+
+        function closeAudioBar() {
+            isPlaying = false;
+            clearInterval(progressInterval);
+            clearInterval(beatTimer);
+            const bar = document.getElementById('audio-bar');
+            bar.classList.add('translate-y-28', 'opacity-0');
+            bar.classList.remove('translate-y-0', 'opacity-100');
+        }
+
+        function updateBarUI() {
+            document.getElementById('bar-play-icon').classList.toggle('hidden', isPlaying);
+            document.getElementById('bar-pause-icon').classList.toggle('hidden', !isPlaying);
+            document.getElementById('bar-eq').classList.toggle('playing', isPlaying);
+        }
+
+        function startProgress() {
+            clearInterval(progressInterval);
+            progressInterval = setInterval(() => {
+                if (!isPlaying) return;
+                progressVal = (progressVal + 1) % 100;
+                document.getElementById('audio-progress').style.width = progressVal + '%';
+            }, 300);
+        }
+
+        function addToCart() {
+            cartItems++;
+            document.getElementById('cart-count').textContent = cartItems;
+            showMessage(`Agregado al carrito: ${activeTrack ? activeTrack.title : 'Beat seleccionado'}`);
+        }
+
+        // --- Filter & Sort Controls ---
+        function toggleFilters() {
+            const panel = document.getElementById('filter-panel');
+            const plus = document.getElementById('filter-plus');
+            panel.classList.toggle('hidden');
+            plus.style.transform = panel.classList.contains('hidden') ? 'rotate(0deg)' : 'rotate(45deg)';
+        }
+
+        function applyFilter(category, btn) {
+            document.querySelectorAll('.filter-pill').forEach(p => {
+                p.classList.remove('bg-ink', 'text-white');
+                p.classList.add('bg-transparent', 'border', 'border-ink/25');
+            });
+            btn.classList.add('bg-ink', 'text-white');
+            btn.classList.remove('bg-transparent', 'border', 'border-ink/25');
+
+            document.querySelectorAll('.catalog-item').forEach(item => {
+                if (category === 'all' || item.dataset.category === category) {
+                    item.style.opacity = '1';
+                    item.style.filter = 'none';
+                } else {
+                    item.style.opacity = '0.2';
+                    item.style.filter = 'grayscale(100%)';
+                }
+            });
+        }
+
+        function toggleSortMenu() {
+            document.getElementById('sort-menu').classList.toggle('hidden');
+        }
+
+        function setSort(label) {
+            document.getElementById('sort-label').textContent = label;
+            document.getElementById('sort-menu').classList.add('hidden');
+            showMessage(`Ordenado por: ${label}`);
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        function showMessage(text) {
+            const toast = document.getElementById('toast');
+            toast.textContent = text;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 3500);
+        }
+    </script>
+</body>
+</html>

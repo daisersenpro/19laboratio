@@ -1,0 +1,70 @@
+---
+import { Image } from 'astro:assets';
+
+import historiaImg from '../../recursos/imagenes/Rappers Cassete.jpeg';
+import sailRapperImg from '../../recursos/imagenes/SailRapper.jpeg';
+import { whatsappUrl } from '../data/studio';
+---
+
+<section id="historia" class="relative flex min-h-[520px] w-full items-center overflow-hidden bg-ink sm:min-h-[600px]">
+  <Image
+    src={historiaImg}
+    alt="Laboratorio 19 Chile"
+    widths={[768, 1280, 1920]}
+    sizes="100vw"
+    format="webp"
+    quality={80}
+    class="absolute inset-0 h-full w-full object-cover opacity-75"
+  />
+  <div class="absolute inset-0 bg-gradient-to-r from-black/75 via-black/30 to-black/75"></div>
+
+  <div class="relative z-10 mx-auto flex w-full max-w-[1440px] flex-col justify-between gap-10 px-5 py-16 sm:px-8 lg:flex-row lg:items-end lg:px-12">
+    <div class="max-w-sm rounded-sm bg-bone p-8 text-ink shadow-2xl sm:max-w-md sm:p-10">
+      <p class="mb-3 font-mono text-[10px] uppercase tracking-[0.2em] text-neutral-500">19 Laboratorio — Estudio</p>
+      <h2 class="mb-4 font-display text-3xl uppercase leading-[0.95] sm:text-4xl">Desde la vieja escuela al estudio</h2>
+      <p class="mb-4 text-xs leading-relaxed text-neutral-700 sm:text-sm">
+        Detrás de 19 Laboratorio está <strong>SailRapper</strong>, rapero de los 90 y miembro de Una Sola Creencia (USC). La experiencia del escenario y la calle se transforma hoy en trabajo de estudio.
+      </p>
+      <p class="mb-8 text-xs leading-relaxed text-neutral-700 sm:text-sm">
+        Producción musical, composición, grabación, mezcla, mastering y video para proyectos que buscan identidad y sonido real.
+      </p>
+      <a
+        href={whatsappUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-ink transition-colors hover:text-lab-red"
+      >
+        <span>Hablar por WhatsApp</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <div class="flex max-w-md flex-col items-start gap-6 lg:items-end lg:text-right">
+      <div class="group relative w-52 sm:w-60">
+        <div class="absolute -inset-2 border border-lab-red/60 transition-transform duration-500 group-hover:translate-x-1 group-hover:translate-y-1"></div>
+        <div class="absolute -inset-2 border border-white/10 -translate-x-1 -translate-y-1 transition-transform duration-500 group-hover:-translate-x-2 group-hover:-translate-y-2"></div>
+        <div class="relative overflow-hidden bg-ink">
+          <Image
+            src={sailRapperImg}
+            alt="SailRapper, productor y dueño de 19 Laboratorio"
+            widths={[320, 480, 640]}
+            sizes="240px"
+            format="webp"
+            quality={82}
+            class="aspect-[4/5] w-full object-cover grayscale contrast-125 brightness-90 transition-all duration-700 group-hover:grayscale-0 group-hover:contrast-100 group-hover:brightness-100 group-hover:scale-[1.03]"
+          />
+          <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/10"></div>
+          <div class="pointer-events-none absolute inset-0 bg-lab-red/10 mix-blend-multiply transition-opacity duration-500 group-hover:opacity-0"></div>
+          <div class="absolute bottom-0 left-0 right-0 p-4">
+            <p class="font-mono text-[9px] uppercase tracking-[0.25em] text-white/70">Fundador / Productor</p>
+            <p class="font-display text-xl uppercase leading-none tracking-wide text-white">SailRapper</p>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="font-display text-3xl uppercase leading-[0.95] tracking-tight text-white sm:text-5xl">
+        Trabajo real. <span class="text-lab-red">Sonido real.</span>
+      </h3>
+    </div>
+  </div>
+</section>
