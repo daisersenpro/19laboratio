@@ -158,6 +158,34 @@
   animation-duration: 0.65s;
 }
 
+/* Accesibilidad: alto contraste */
+html.high-contrast body {
+  background-color: #f5f3ee;
+  color: #000000;
+}
+
+html.high-contrast .text-neutral-400,
+html.high-contrast .text-neutral-500,
+html.high-contrast .text-neutral-600,
+html.high-contrast .text-neutral-700,
+html.high-contrast .text-white\/70,
+html.high-contrast .text-white\/85 {
+  color: inherit !important;
+}
+
+html.high-contrast a,
+html.high-contrast button {
+  text-decoration-thickness: 2px;
+}
+
+html.high-contrast .bg-ink {
+  background-color: #000000 !important;
+}
+
+html.high-contrast .bg-bone {
+  background-color: #ffffff !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

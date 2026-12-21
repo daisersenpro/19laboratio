@@ -50,12 +50,88 @@ const ogImage = new URL(image, baseUrl).href;
     <meta name="twitter:image" content={ogImage} />
   </head>
   <body class="font-sans antialiased selection:bg-lab-red selection:text-white">
+    <a
+      href="#catalogo"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-lab-red focus:px-4 focus:py-3 focus:font-mono focus:text-xs focus:uppercase focus:tracking-wider focus:text-white"
+    >
+      Saltar al contenido
+    </a>
     <slot />
     <AudioBar />
     <Toast />
 
+    <button
+      id="a11y-toggle"
+      type="button"
+      class="fixed bottom-4 right-4 z-[60] border border-white/20 bg-ink/90 px-3 py-2 font-mono text-[10px] uppercase tracking-wider text-white shadow-lg backdrop-blur transition-colors hover:bg-lab-red"
+      aria-expanded="false"
+      aria-controls="a11y-panel"
+      aria-label="Opciones de accesibilidad"
+      title="Accesibilidad"
+    >
+      A+ / Acceso
+    </button>
+    <div
+      id="a11y-panel"
+      class="fixed bottom-16 right-4 z-[60] hidden w-56 border border-white/15 bg-ink/95 p-4 text-white shadow-2xl backdrop-blur"
+      role="dialog"
+      aria-label="Opciones de accesibilidad"
+    >
+      <p class="mb-3 font-mono text-[10px] uppercase tracking-[0.2em] text-neutral-400">Accesibilidad</p>
+      <div class="flex flex-col gap-2">
+        <button type="button" data-a11y-action="font-up" class="border border-white/15 px-3 py-2 text-left font-mono text-[11px] uppercase tracking-wider hover:border-lab-red hover:text-lab-red">Aumentar texto</button>
+        <button type="button" data-a11y-action="font-down" class="border border-white/15 px-3 py-2 text-left font-mono text-[11px] uppercase tracking-wider hover:border-lab-red hover:text-lab-red">Disminuir texto</button>
+        <button type="button" data-a11y-action="contrast" class="border border-white/15 px-3 py-2 text-left font-mono text-[11px] uppercase tracking-wider hover:border-lab-red hover:text-lab-red">Alto contraste</button>
+        <button type="button" data-a11y-action="reset" class="border border-white/15 px-3 py-2 text-left font-mono text-[11px] uppercase tracking-wider hover:border-lab-red hover:text-lab-red">Restablecer</button>
+      </div>
+    </div>
+
     <script>
       import '../scripts/studio';
+    </script>
+    <script is:inline>
+      (function () {
+        var toggle = document.getElementById('a11y-toggle');
+        var panel = document.getElementById('a11y-panel');
+        if (!toggle || !panel) return;
+
+        var root = document.documentElement;
+        var stored = null;
+        try { stored = JSON.parse(localStorage.getItem('a11y-settings') || 'null'); } catch (e) {}
+
+        var state = Object.assign({ fontScale: 100, contrast: false }, stored || {});
+
+        function apply() {
+          root.style.fontSize = state.fontScale + '%';
+          root.classList.toggle('high-contrast', !!state.contrast);
+          try { localStorage.setItem('a11y-settings', JSON.stringify(state)); } catch (e) {}
+        }
+
+        apply();
+
+        toggle.addEventListener('click', function () {
+          var isHidden = panel.classList.toggle('hidden');
+          toggle.setAttribute('aria-expanded', String(!isHidden));
+        });
+
+        panel.addEventListener('click', function (e) {
+          var btn = e.target.closest('[data-a11y-action]');
+          if (!btn) return;
+          var action = btn.getAttribute('data-a11y-action');
+          if (action === 'font-up') state.fontScale = Math.min(140, state.fontScale + 10);
+          if (action === 'font-down') state.fontScale = Math.max(90, state.fontScale - 10);
+          if (action === 'contrast') state.contrast = !state.contrast;
+          if (action === 'reset') { state.fontScale = 100; state.contrast = false; }
+          apply();
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            panel.classList.add('hidden');
+            toggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+      })();
     </script>
   </body>
 </html>
