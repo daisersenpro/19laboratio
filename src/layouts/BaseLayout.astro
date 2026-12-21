@@ -140,6 +140,35 @@ const ogImage = new URL(image, baseUrl).href;
           if (!isHidden) speak('Menú de accesibilidad abierto. Puedes aumentar texto, activar alto contraste o restablecer.');
         });
 
+        function labelForAction(action) {
+          if (action === 'font-up') return 'Aumentar texto';
+          if (action === 'font-down') return 'Disminuir texto';
+          if (action === 'contrast') return 'Alto contraste';
+          if (action === 'reset') return 'Restablecer';
+          return '';
+        }
+
+        panel.addEventListener('focusin', function (e) {
+          var btn = e.target.closest('[data-a11y-action]');
+          if (!btn) return;
+          var action = btn.getAttribute('data-a11y-action');
+          var label = labelForAction(action);
+          if (label) speak(label);
+        });
+
+        panel.addEventListener('mouseover', function (e) {
+          var btn = e.target.closest('[data-a11y-action]');
+          if (!btn || btn === panel._lastHover) return;
+          panel._lastHover = btn;
+          var action = btn.getAttribute('data-a11y-action');
+          var label = labelForAction(action);
+          if (label) speak(label);
+        });
+
+        panel.addEventListener('mouseleave', function () {
+          panel._lastHover = null;
+        });
+
         panel.addEventListener('click', function (e) {
           var btn = e.target.closest('[data-a11y-action]');
           if (!btn) return;
