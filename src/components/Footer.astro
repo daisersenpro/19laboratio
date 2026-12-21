@@ -6,6 +6,12 @@ const year = new Date().getFullYear();
 
 <footer id="reserva" class="overflow-hidden bg-ink pt-16 text-white sm:pt-20">
   <div class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+    <div class="mb-10 flex items-end justify-between gap-6 border-b border-white/10 pb-8">
+      <p class="font-mono text-[10px] uppercase tracking-[0.25em] text-neutral-500">19 Laboratorio / El Bosque</p>
+      <div class="h-px flex-1 bg-white/10"></div>
+      <p class="font-mono text-[10px] uppercase tracking-[0.25em] text-lab-red">Sonido real</p>
+    </div>
+
     <div class="grid grid-cols-1 gap-10 border-b border-white/10 pb-14 sm:grid-cols-2 lg:grid-cols-4">
       <div>
         <div class="mb-4 flex items-center gap-3">
@@ -79,9 +85,10 @@ const year = new Date().getFullYear();
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-block bg-lab-red px-5 py-2 font-display text-xs uppercase tracking-wider text-white transition-colors hover:bg-white hover:text-ink"
+              class="inline-flex items-center gap-3 border border-lab-red px-5 py-2.5 font-display text-xs uppercase tracking-wider text-lab-red transition-colors hover:bg-lab-red hover:text-white"
             >
-              Agendar sesión
+              <span>Agendar sesión</span>
+              <span aria-hidden="true">↗</span>
             </a>
           </li>
         </ul>
